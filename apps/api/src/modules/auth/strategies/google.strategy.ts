@@ -20,11 +20,11 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
     profile: any,
     done: VerifyCallback,
   ): Promise<any> {
-    const { name, emails, photos } = profile;
+    const { name, emails, photos } = await profile;
     const user = {
       email: emails[0].value,
       name: name.givenName || name.familyName || emails[0].value.split('@')[0],
-      avatar: photos[0].value,
+      avatar: photos?.[0]?.value,
       provider: 'google',
       providerId: profile.id,
     };

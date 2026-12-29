@@ -546,14 +546,11 @@ function Navbar() {
 
           <div className='flex items-center gap-1.5 justify-self-end sm:gap-2'>
             <ThemeToggle />
-            <Button variant='ghost' size='sm' asChild className='hidden sm:inline-flex'>
-              <Link href='/login'>Masuk</Link>
-            </Button>
             <Button variant='pill' size='sm' asChild className='hidden sm:inline-flex'>
-              <Link href='/register'>
+              <a href={`${process.env.NEXT_PUBLIC_API_URL}/auth/google`}>
                 Mulai Gratis
                 <ArrowRight className='transition-transform duration-200 group-hover/button:translate-x-0.5' />
-              </Link>
+              </a>
             </Button>
             <Button
               variant='outline'
@@ -974,7 +971,7 @@ function Hero() {
               </Link>
             </Button>
             <Button size='lg' variant='outline' asChild className='w-full sm:w-auto sm:px-8'>
-              <Link href='/login'>Masuk</Link>
+              <a href={`${process.env.NEXT_PUBLIC_API_URL}/auth/google`}>Masuk</a>
             </Button>
           </motion.div>
 
@@ -1453,7 +1450,7 @@ function Cta() {
               </Link>
             </Button>
             <Button size='lg' variant='outline' asChild className='w-full sm:w-auto sm:px-8'>
-              <Link href='/login'>Masuk</Link>
+              <a href={`${process.env.NEXT_PUBLIC_API_URL}/auth/google`}>Masuk</a>
             </Button>
           </div>
         </motion.div>
