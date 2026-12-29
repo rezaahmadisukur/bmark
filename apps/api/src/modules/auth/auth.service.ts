@@ -49,7 +49,7 @@ export class AuthService {
       },
     });
 
-    if (!user) {
+    if (!user || !user.password) {
       throw new UnauthorizedException('Invalid email or password');
     }
 
@@ -117,6 +117,41 @@ export class AuthService {
     });
 
     return { success: true };
+  }
+
+  async validateOAuthLogin(profile: {
+    email: string;
+    name: string;
+    avatar?: string;
+    provider: string;
+    providerId: string;
+  }) {
+    let user = await this.prismaService.user.findUnique({
+      where: { email: profile.email },
+    });
+
+    if (!user) {
+      user = await this.prismaService.user.create({
+        data: {
+          email: profile.email,
+          name: profile.name,
+          avatar: profile.avatar,
+          provider: profile.provider,
+          providerId: profile.providerId,
+        },
+      });
+    } else {
+      await this.prismaService.user.update({
+        where: { id: user.id },
+        data: {
+          provider: profile.provider,
+          providerId: profile.providerId,
+          avatar: profile.avatar || user.avatar,
+        },
+      });
+    }
+
+    return this.issueTokens(user);
   }
 
   private generateRefreshToken(): string {

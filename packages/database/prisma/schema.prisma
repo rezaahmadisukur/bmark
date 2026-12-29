@@ -7,16 +7,21 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  password  String
-  name      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           String   @id @default(cuid())
+  email        String   @unique
+  password     String?
+  name         String
+  avatar       String?
+  provider     String   @default("credentials")
+  providerId   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
-  bookmarks   Bookmark[]
-  collections Collection[]
+  bookmarks     Bookmark[]
+  collections   Collection[]
   refreshTokens RefreshToken[]
+
+  @@index([provider, providerId])
 }
 
 model RefreshToken {

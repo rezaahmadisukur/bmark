@@ -1,4 +1,14 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
+import {
+  Body,
+  Controller,
+  Get,
+  Post,
+  Req,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
+import type { Response } from 'express';
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -96,6 +106,34 @@ export class AuthController {
   })
   async logout(@Body() refreshTokenDto: RefreshTokenDto) {
     return this.authService.logout(refreshTokenDto.refreshToken);
+  }
+
+  @Get('google')
+  @UseGuards(AuthGuard('google'))
+  @ApiOperation({
+    summary: 'Initiate Google OAuth login',
+    description: 'Redirects user to Google OAuth consent screen',
+  })
+  @ApiResponse({ status: 302, description: 'Redirect to Google' })
+  async googleAuth() {
+    // Guard redirects to Google
+  }
+
+  @Get('google/callback')
+  @UseGuards(AuthGuard('google'))
+  @ApiOperation({
+    summary: 'Google OAuth callback',
+    description: 'Handles Google OAuth callback, issues JWT tokens',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Login successful, returns tokens and user info',
+  })
+  async googleAuthCallback(@Req() req: any, @Res() res: Response) {
+    const tokens = await this.authService.validateOAuthLogin(req.user);
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const callbackUrl = `${frontendUrl}/auth/callback?token=${tokens.accessToken}`;
+    res.redirect(callbackUrl);
   }
 
   @Get('profile')
