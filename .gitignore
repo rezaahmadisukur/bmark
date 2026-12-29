@@ -36,6 +36,7 @@ Thumbs.db
 
 # Turbo
 turbo/
+.turbo/
 
 # Coverage
 coverage/

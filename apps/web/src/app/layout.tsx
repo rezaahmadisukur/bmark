@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { DM_Serif_Display, Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "~/lib/utils";
 import { AppProvider } from "~/context/AppContext";
@@ -8,7 +8,15 @@ import { ThemeProvider } from "~/context/theme-provider";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Toaster } from "~/components/ui/toast";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+/* Pengganti Recoleta (Hatch). DM Serif Display hanya punya weight 400. */
+const dmSerif = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-dm-serif"
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -39,7 +47,8 @@ export default function RootLayout({
         geistSans.variable,
         geistMono.variable,
         "font-sans",
-        inter.variable
+        inter.variable,
+        dmSerif.variable
       )}
     >
       <body>

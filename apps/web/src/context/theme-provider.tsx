@@ -27,9 +27,11 @@ function getActiveTheme(theme: Theme): "light" | "dark" {
 const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window !== "undefined") {
-      return (localStorage.getItem("theme") as Theme) || "system";
+      const stored = localStorage.getItem("theme") as Theme;
+      // Default to "light" per Hatch design spec; only respect stored preference if explicitly set
+      return stored && stored !== "system" ? stored : "light";
     }
-    return "system";
+    return "light";
   });
 
   useEffect(() => {
